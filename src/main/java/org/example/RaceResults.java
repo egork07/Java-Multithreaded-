@@ -20,18 +20,19 @@ public class RaceResults {
 
         @Override
         public void run() {
-            System.out.println(getName() + " starts the race (" + legs + " legs)");
+            System.out.println(getName() + " start race (" + legs + " legs)");
             try {
                 for (int leg = 1; leg <= legs; leg++) {
                     Thread.sleep(ThreadLocalRandom.current().nextInt(200, 601));
                     System.out.println(getName() + " passed leg " + leg + "/" + legs);
                 }
-            } catch (InterruptedException e) {
+            }
+            catch (InterruptedException e) {
                 System.out.println(getName() + " was stopped");
                 return;
             }
             finishTimeMs = System.currentTimeMillis() - raceStart;
-            System.out.println(getName() + " FINISHED in " + finishTimeMs + " ms");
+            System.out.println(getName() + " finished in " + finishTimeMs + " ms");
         }
     }
 
